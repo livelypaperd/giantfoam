@@ -30,6 +30,21 @@ void count_multiples() {
     (void)count;
 }
 
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
+void count_spaces() {
+    std::string text = "a b  c   d";
+    int spaces = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == ' ') spaces += 1;
+    }
+    (void)spaces;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void sable_ripple();
 extern "C" void cedar_meadow();
@@ -39,7 +54,10 @@ int main() {
     xor_checksum();
     binomial_small();
     count_multiples();
+    shift_left();
+    count_spaces();
     sable_ripple();
     cedar_meadow();
+    return mellow_bridge();
     return mellow_bridge();
 }
