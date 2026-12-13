@@ -66,9 +66,31 @@ void reverse_text() {
     (void)rev;
 }
 
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
+void fibonacci_step() {
+    int f0 = 0, f1 = 1;
+    for (int i = 0; i < 10; ++i) {
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)f1;
+}
+
 extern "C" int mellow_bridge();
-extern "C" void sable_ripple();
-extern "C" void cedar_meadow();
+extern "C" void amber_meadow();
+extern "C" void silver_haven();
 
 int main() {
     integer_power();
@@ -79,9 +101,9 @@ int main() {
     count_spaces();
     text_contains();
     reverse_text();
-    sable_ripple();
-    cedar_meadow();
-    return mellow_bridge();
-    return mellow_bridge();
+    least_multiple();
+    fibonacci_step();
+    amber_meadow();
+    silver_haven();
     return mellow_bridge();
 }
