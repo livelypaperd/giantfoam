@@ -45,6 +45,27 @@ void count_spaces() {
     (void)spaces;
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void reverse_text() {
+    std::string text = "signal";
+    std::string rev;
+    for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
+    (void)rev;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void sable_ripple();
 extern "C" void cedar_meadow();
@@ -56,8 +77,11 @@ int main() {
     count_multiples();
     shift_left();
     count_spaces();
+    text_contains();
+    reverse_text();
     sable_ripple();
     cedar_meadow();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
 }
