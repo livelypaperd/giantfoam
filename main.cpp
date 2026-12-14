@@ -88,9 +88,26 @@ void fibonacci_step() {
     (void)f1;
 }
 
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
 extern "C" int mellow_bridge();
-extern "C" void amber_meadow();
-extern "C" void silver_haven();
+extern "C" void hidden_marble();
+extern "C" void cobalt_compass();
 
 int main() {
     integer_power();
@@ -103,7 +120,9 @@ int main() {
     reverse_text();
     least_multiple();
     fibonacci_step();
-    amber_meadow();
-    silver_haven();
+    sum_pair();
+    reverse_digits();
+    hidden_marble();
+    cobalt_compass();
     return mellow_bridge();
 }
