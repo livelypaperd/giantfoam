@@ -36,15 +36,6 @@ void shift_left() {
     (void)shifted;
 }
 
-void count_spaces() {
-    std::string text = "a b  c   d";
-    int spaces = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == ' ') spaces += 1;
-    }
-    (void)spaces;
-}
-
 void text_contains() {
     std::string text = "hidden harbor";
     std::string part = "harbor";
@@ -115,13 +106,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
-}
-
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -132,7 +116,6 @@ int main() {
     binomial_small();
     count_multiples();
     shift_left();
-    count_spaces();
     text_contains();
     reverse_text();
     least_multiple();
@@ -140,9 +123,9 @@ int main() {
     sum_pair();
     reverse_digits();
     count_vowels();
-    digit_count();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
 }
