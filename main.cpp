@@ -105,6 +105,23 @@ void reverse_digits() {
     (void)reversed;
 }
 
+void count_vowels() {
+    std::string text = "prism bridge";
+    int vowels = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char ch = text[i];
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
+    }
+    (void)vowels;
+}
+
+void digit_count() {
+    int n = 1234567;
+    int digits = 0;
+    while (n > 0) { digits += 1; n /= 10; }
+    (void)digits;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -122,7 +139,10 @@ int main() {
     fibonacci_step();
     sum_pair();
     reverse_digits();
+    count_vowels();
+    digit_count();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
 }
