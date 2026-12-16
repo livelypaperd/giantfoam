@@ -50,13 +50,6 @@ void text_contains() {
     (void)found;
 }
 
-void reverse_text() {
-    std::string text = "signal";
-    std::string rev;
-    for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
-    (void)rev;
-}
-
 void least_multiple() {
     int a = 6, b = 8;
     int x = a, y = b;
@@ -117,7 +110,6 @@ int main() {
     count_multiples();
     shift_left();
     text_contains();
-    reverse_text();
     least_multiple();
     fibonacci_step();
     sum_pair();
@@ -125,6 +117,7 @@ int main() {
     count_vowels();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
