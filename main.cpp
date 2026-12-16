@@ -115,6 +115,19 @@ void reverse_text() {
     (void)rev;
 }
 
+void digit_count() {
+    int n = 1234567;
+    int digits = 0;
+    while (n > 0) { digits += 1; n /= 10; }
+    (void)digits;
+}
+
+void count_down() {
+    int acc = 0;
+    for (int i = 8; i > 0; --i) acc += i;
+    (void)acc;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -133,8 +146,11 @@ int main() {
     count_vowels();
     count_spaces();
     reverse_text();
+    digit_count();
+    count_down();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
