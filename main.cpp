@@ -128,6 +128,22 @@ void count_down() {
     (void)acc;
 }
 
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
+void greatest_divisor() {
+    int a = 48, b = 18;
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    (void)a;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -148,8 +164,11 @@ int main() {
     reverse_text();
     digit_count();
     count_down();
+    absolute_diff();
+    greatest_divisor();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
