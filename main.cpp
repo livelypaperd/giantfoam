@@ -158,6 +158,21 @@ void arithmetic_sum() {
     (void)total;
 }
 
+void min_of_two() {
+    int a = 33, b = 57;
+    int m = (a < b) ? a : b;
+    (void)m;
+}
+
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -182,8 +197,11 @@ int main() {
     greatest_divisor();
     integer_sqrt();
     arithmetic_sum();
+    min_of_two();
+    gcd_triple();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
