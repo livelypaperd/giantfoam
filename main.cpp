@@ -99,15 +99,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void count_spaces() {
-    std::string text = "a b  c   d";
-    int spaces = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == ' ') spaces += 1;
-    }
-    (void)spaces;
-}
-
 void reverse_text() {
     std::string text = "signal";
     std::string rev;
@@ -224,7 +215,6 @@ int main() {
     sum_pair();
     reverse_digits();
     count_vowels();
-    count_spaces();
     reverse_text();
     digit_count();
     count_down();
@@ -240,6 +230,7 @@ int main() {
     char_frequency();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
