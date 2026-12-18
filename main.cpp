@@ -230,6 +230,40 @@ void compute_pairwise_sum_max() {
     (void)best;
 }
 
+void run_length_decode_text() {
+    std::string encoded = "a3b2c5d1e12";
+    std::string decoded;
+    for (std::size_t i = 0; i < encoded.size();) {
+        char symbol = encoded[i++];
+        int count = 0;
+        while (i < encoded.size() && encoded[i] >= '0' && encoded[i] <= '9') {
+            count = count * 10 + (encoded[i] - '0');
+            ++i;
+        }
+        if (count == 0) count = 1;
+        for (int k = 0; k < count && decoded.size() < 1000; ++k) decoded.push_back(symbol);
+    }
+    (void)decoded.size();
+}
+
+void find_nth_set_bit() {
+    unsigned int word = 0b10010100100u;
+    int target = 3;
+    int seen = 0;
+    int position = -1;
+    for (int bit = 0; bit < 32; ++bit) {
+        if ((word >> bit) & 1u) {
+            ++seen;
+            if (seen == target) {
+                position = bit;
+                break;
+            }
+        }
+    }
+    int result = position;
+    (void)result;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -261,8 +295,11 @@ int main() {
     char_frequency();
     count_enclosed_regions();
     compute_pairwise_sum_max();
+    run_length_decode_text();
+    find_nth_set_bit();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
