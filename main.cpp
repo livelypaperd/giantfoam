@@ -199,6 +199,37 @@ void char_frequency() {
     (void)count;
 }
 
+void count_enclosed_regions() {
+    std::vector<std::string> board = {"XXXX", "XOOX", "XXOX", "XOXX", "XXXX"};
+    int rows = static_cast<int>(board.size()), cols = static_cast<int>(board[0].size());
+    std::vector<std::pair<int, int>> stack;
+    for (int r = 0; r < rows; ++r) { stack.push_back({r, 0}); stack.push_back({r, cols - 1}); }
+    for (int c = 0; c < cols; ++c) { stack.push_back({0, c}); stack.push_back({rows - 1, c}); }
+    while (!stack.empty()) {
+        auto [r, c] = stack.back();
+        stack.pop_back();
+        if (r < 0 || c < 0 || r >= rows || c >= cols || board[r][c] != 'O') continue;
+        board[r][c] = 'E';
+        stack.push_back({r + 1, c}); stack.push_back({r - 1, c}); stack.push_back({r, c + 1}); stack.push_back({r, c - 1});
+    }
+    int captured = 0;
+    for (const std::string& row : board) for (char ch : row) if (ch == 'O') captured++;
+    int result = captured;
+    (void)result;
+}
+
+void compute_pairwise_sum_max() {
+    std::vector<int> nums = {-5, 3, 8, -2, 11, 0, 7};
+    long long best = static_cast<long long>(nums[0]) + nums[1];
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            long long s = static_cast<long long>(nums[i]) + nums[j];
+            if (s > best) best = s;
+        }
+    }
+    (void)best;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -228,8 +259,11 @@ int main() {
     fibonacci_sum();
     power_of_two();
     char_frequency();
+    count_enclosed_regions();
+    compute_pairwise_sum_max();
     hidden_marble();
     cobalt_compass();
+    return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
     return mellow_bridge();
