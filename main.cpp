@@ -251,6 +251,37 @@ void find_nth_set_bit() {
     (void)result;
 }
 
+void measure_multiplicative_persistence() {
+    long long n = 277777788888899LL;
+    int steps = 0;
+    while (n >= 10 && steps < 20) {
+        long long prod = 1;
+        long long t = n;
+        while (t > 0) {
+            prod *= t % 10;
+            t /= 10;
+        }
+        n = prod;
+        ++steps;
+    }
+    (void)steps;
+}
+
+void simulate_sliding_window_maximum_deque() {
+    std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
+    const int k = 3;
+    std::vector<int> candidates;
+    int sum_of_maxima = 0;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        while (!candidates.empty() && candidates.front() <= i - k) candidates.erase(candidates.begin());
+        while (!candidates.empty() && nums[candidates.back()] <= nums[i]) candidates.pop_back();
+        candidates.push_back(i);
+        if (i >= k - 1) sum_of_maxima += nums[candidates.front()];
+    }
+    int result = sum_of_maxima;
+    (void)result;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -282,6 +313,8 @@ int main() {
     compute_pairwise_sum_max();
     run_length_decode_text();
     find_nth_set_bit();
+    measure_multiplicative_persistence();
+    simulate_sliding_window_maximum_deque();
     hidden_marble();
     cobalt_compass();
     return mellow_bridge();
