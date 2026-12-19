@@ -106,13 +106,6 @@ void reverse_text() {
     (void)rev;
 }
 
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
-}
-
 void count_down() {
     int acc = 0;
     for (int i = 8; i > 0; --i) acc += i;
@@ -182,12 +175,6 @@ void fibonacci_sum() {
         f1 = next;
     }
     (void)acc;
-}
-
-void power_of_two() {
-    unsigned int n = 64u;
-    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
-    (void)is_power;
 }
 
 void char_frequency() {
@@ -281,7 +268,6 @@ int main() {
     reverse_digits();
     count_vowels();
     reverse_text();
-    digit_count();
     count_down();
     absolute_diff();
     greatest_divisor();
@@ -291,7 +277,6 @@ int main() {
     gcd_triple();
     collect_triples();
     fibonacci_sum();
-    power_of_two();
     char_frequency();
     count_enclosed_regions();
     compute_pairwise_sum_max();
@@ -299,18 +284,5 @@ int main() {
     find_nth_set_bit();
     hidden_marble();
     cobalt_compass();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
-    return mellow_bridge();
     return mellow_bridge();
 }
