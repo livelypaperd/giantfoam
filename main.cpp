@@ -148,15 +148,6 @@ void min_of_two() {
     (void)m;
 }
 
-void gcd_triple() {
-    int a = 24, b = 36, c = 60;
-    int g = a;
-    for (int d = g; d >= 1; --d) {
-        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
-    }
-    (void)g;
-}
-
 void collect_triples() {
     std::vector<int> values;
     for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
@@ -175,15 +166,6 @@ void fibonacci_sum() {
         f1 = next;
     }
     (void)acc;
-}
-
-void char_frequency() {
-    std::string text = "banana";
-    int count = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == 'a') count += 1;
-    }
-    (void)count;
 }
 
 void count_enclosed_regions() {
@@ -305,10 +287,8 @@ int main() {
     integer_sqrt();
     arithmetic_sum();
     min_of_two();
-    gcd_triple();
     collect_triples();
     fibonacci_sum();
-    char_frequency();
     count_enclosed_regions();
     compute_pairwise_sum_max();
     run_length_decode_text();
