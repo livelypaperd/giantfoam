@@ -264,6 +264,34 @@ void simulate_sliding_window_maximum_deque() {
     (void)result;
 }
 
+void measure_golomb_rice_length() {
+    unsigned int values[5] = {0u, 3u, 9u, 20u, 7u};
+    unsigned int k = 2u;
+    unsigned int modulus = 1u << k;
+    int total_bits = 0;
+    for (unsigned int v : values) {
+        unsigned int quotient = v / modulus;
+        total_bits += static_cast<int>(quotient) + 1 + static_cast<int>(k);
+    }
+    int result = total_bits;
+    (void)result;
+}
+
+void longest_common_prefix_vertical() {
+    std::vector<std::string> strs = {"interspecies", "interstellar", "interstate"};
+    std::size_t length = 0;
+    bool done = strs.empty();
+    while (!done) {
+        if (length >= strs[0].size()) break;
+        char c = strs[0][length];
+        for (std::size_t k = 1; k < strs.size(); ++k)
+            if (length >= strs[k].size() || strs[k][length] != c) done = true;
+        if (!done) ++length;
+    }
+    std::string prefix = strs.empty() ? "" : strs[0].substr(0, length);
+    (void)prefix;
+}
+
 extern "C" int mellow_bridge();
 extern "C" void hidden_marble();
 extern "C" void cobalt_compass();
@@ -295,6 +323,8 @@ int main() {
     find_nth_set_bit();
     measure_multiplicative_persistence();
     simulate_sliding_window_maximum_deque();
+    measure_golomb_rice_length();
+    longest_common_prefix_vertical();
     hidden_marble();
     cobalt_compass();
     return mellow_bridge();
